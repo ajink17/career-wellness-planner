@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career & Daily Wellness Planner</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17233a;--muted:#64748b;--brand:#3157d5;--line:#e3e9f2;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#243d9c,#5378ed);color:white;padding:28px 18px 34px}
+.wrap{max-width:960px;margin:auto;padding:0 16px}header h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}header p{margin:0;max-width:720px;opacity:.92}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer}nav button.active{background:var(--brand);color:white;border-color:var(--brand)}
+main{padding:20px 0 42px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #17233a08}
+h2{font-size:23px;margin:0 0 6px}h3{font-size:17px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:80px;resize:vertical}.field{margin-bottom:12px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{font-weight:500;display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 12px}.checks input{width:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.primary{background:var(--brand);color:white;border:0;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer}button.secondary{background:#eef2ff;color:#243d9c;border:1px solid #d7defe;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer}
+.result{background:#f8faff;border:1px solid #dfe7ff;border-radius:13px;padding:16px;margin-top:14px}.tag{display:inline-block;background:var(--soft);color:#243d9c;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:750;margin:3px 4px 3px 0}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}.notice{font-size:13px;color:var(--muted);background:#f8fafc;padding:12px;border-radius:10px}
+.score{font-size:28px;font-weight:850;color:var(--brand)}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:540px){.card{padding:16px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Career & Daily Wellness Planner</h1>
+<p>Explore career directions and build a practical food + movement routine from your preferences. Use it as a starting point—not as a final career, nutrition, or medical decision.</p>
+</div></header>
+<div class="wrap">
+<nav aria-label="Planner sections">
+<button class="active" data-tab="career">Career finder</button>
+<button data-tab="food">Daily diet</button>
+<button data-tab="exercise">Daily exercise</button>
+</nav>
+<main>
+<section id="career" class="panel active">
+<div class="card">
+<h2>Career fit finder</h2><p class="sub">Answer honestly. Your result is a shortlist to explore, not a test that determines your future.</p>
+<div class="grid">
+<div class="field"><label for="interest">What do you enjoy most?</label><select id="interest"><option value="people">Helping / working with people</option><option value="numbers">Numbers, finance, analysis</option><option value="tech">Technology / solving problems</option><option value="creative">Writing, design, creativity</option><option value="hands">Practical, hands-on work</option><option value="business">Selling, leading, business</option></select></div>
+<div class="field"><label for="strength">Your strongest skill</label><select id="strength"><option value="communication">Communication</option><option value="logic">Logic / detail</option><option value="technical">Technical learning</option><option value="creative">Creative thinking</option><option value="organizing">Organizing / reliability</option><option value="persuasion">Persuasion / networking</option></select></div>
+<div class="field"><label for="education">Education / qualification</label><input id="education" placeholder="e.g. B.Com, diploma, 12th"></div>
+<div class="field"><label for="experience">Experience / current work</label><input id="experience" placeholder="e.g. fresher, 3 years in sales"></div>
+<div class="field"><label for="priority">What matters most right now?</label><select id="priority"><option value="stability">Stable income</option><option value="growth">Fast growth / learning</option><option value="flexibility">Flexible schedule</option><option value="purpose">Meaningful work</option><option value="independence">Self-employment</option></select></div>
+<div class="field"><label for="time">Time available to upskill</label><select id="time"><option value="short">1–3 months</option><option value="medium">3–6 months</option><option value="long">6–12 months</option></select></div>
+</div>
+<div class="actions"><button class="primary" onclick="findCareer()">Find career directions</button></div>
+<div id="careerResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="food" class="panel">
+<div class="card">
+<h2>Daily diet planner</h2><p class="sub">Creates a flexible sample day. Portion needs vary by body size, activity, goals and medical conditions.</p>
+<div class="grid">
+<div class="field"><label for="goal">Goal</label><select id="goal"><option value="maintain">Maintain weight / general health</option><option value="gain">Gradual weight gain</option><option value="lose">Gradual weight loss</option><option value="energy">More energy / balanced routine</option></select></div>
+<div class="field"><label for="foodstyle">Food preference</label><select id="foodstyle"><option value="veg">Vegetarian</option><option value="egg">Vegetarian + eggs</option><option value="nonveg">Includes chicken / fish</option></select></div>
+<div class="field"><label for="meals">Meals per day</label><select id="meals"><option value="3">3 meals</option><option value="4" selected>3 meals + 1 snack</option><option value="5">3 meals + 2 snacks</option></select></div>
+<div class="field"><label for="avoid">Foods to avoid / allergies</label><input id="avoid" placeholder="e.g. milk, peanuts, eggs"></div>
+</div>
+<div class="actions"><button class="primary" onclick="makeDiet()">Build today's meal plan</button></div>
+<div id="dietResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="exercise" class="panel">
+<div class="card">
+<h2>Daily exercise planner</h2><p class="sub">Choose a starting level and equipment. Start gently and increase gradually.</p>
+<div class="grid">
+<div class="field"><label for="level">Current activity level</label><select id="level"><option value="beginner">Beginner / mostly sitting</option><option value="some">Some regular activity</option><option value="active">Already active</option></select></div>
+<div class="field"><label for="equipment">Equipment</label><select id="equipment"><option value="none">No equipment</option><option value="home">Home equipment / resistance band</option><option value="gym">Gym access</option></select></div>
+<div class="field"><label for="minutes">Time available</label><select id="minutes"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></div>
+<div class="field"><label for="limitations">Pain, injury or movement limits</label><input id="limitations" placeholder="Optional—describe or enter none"></div>
+</div>
+<div class="actions"><button class="primary" onclick="makeExercise()">Create today's routine</button></div>
+<div id="exerciseResult" aria-live="polite"></div>
+</div>
+</section>
+<div class="card">
+<h3>Save or share your plan</h3>
+<p class="sub">Your entries stay in this page while it is open. Save a text copy or print it to PDF.</p>
+<div class="actions"><button class="secondary" onclick="savePlan()">Save plan as text</button><button class="secondary" onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="resetAll()">Reset</button></div>
+</div>
+<p class="notice">Safety: this planner does not diagnose or prescribe. For diabetes, kidney/heart disease, pregnancy, eating-disorder history, significant digestive problems, persistent pain, or other medical needs, consult a qualified clinician/dietitian before following a diet or exercise plan. Stop exercise for chest pain, faintness or severe shortness of breath.</p>
+<div class="footer">Career suggestions are exploratory. Verify qualifications, local job demand and salary before investing in a course.</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');$(b.dataset.tab).classList.add('active');
+}));
+let savedCareer='',savedDiet='',savedExercise='';
+function findCareer(){
+ const i=$('interest').value,s=$('strength').value,p=$('priority').value,t=$('time').value;
+ const paths={
+ people:['Customer success / relationship management','Teaching, training or HR support','Healthcare or community support (with required qualifications)'],
+ numbers:['Accounting / bookkeeping','Banking operations / financial services','Business or data analysis (build spreadsheet skills)'],
+ tech:['IT support / QA testing','Web development / software fundamentals','Data analytics / automation'],
+ creative:['Content writing / copywriting','Graphic or UI design','Digital marketing / video production'],
+ hands:['Skilled trade / technician roles','Operations / logistics','Field service / repair work'],
+ business:['Sales / business development','Small business / entrepreneurship','Operations / team coordination']
+ };
+ let add={
+ communication:'Practice professional writing, presentations and customer conversations.',
+ logic:'Build Excel/Sheets, accuracy and problem-solving examples.',
+ technical:'Complete one practical project and document it in a portfolio.',
+ creative:'Create 3–5 sample pieces and collect feedback.',
+ organizing:'Learn project tracking, documentation and process improvement.',
+ persuasion:'Practice ethical selling, negotiation and relationship building.'
+ }[s];
+ let priority={stability:'Compare entry-level openings and required credentials before choosing.',growth:'Choose a path with frequent practice and measurable projects.',flexibility:'Check actual schedules and remote-work availability in job postings.',purpose:'Talk to people doing the work and try a small volunteer/project task.',independence:'Test demand with a small low-cost service before investing.'}[p];
+ let time=t==='short'?'Choose a short, job-relevant skill and make a small portfolio in 1–3 months.':t==='medium'?'Follow a 3–6 month learning plan with weekly practice and applications.':'Plan 6–12 months for deeper training, projects and targeted applications.';
+ savedCareer=`Career exploration\nBased on interests: ${paths[i].join('; ')}\nSkill to strengthen: ${add}\nPriority: ${priority}\nNext step: ${time}\nQualification: ${$('education').value||'Not entered'}\nExperience: ${$('experience').value||'Not entered'}`;
+ $('careerResult').innerHTML=`<div class="result"><h3>Your exploration shortlist</h3>${paths[i].map(x=>`<span class="tag">${x}</span>`).join('')}<p><b>Skill to strengthen:</b> ${add}</p><p><b>Next action:</b> ${priority} ${time}</p><p><b>Try this this week:</b> Find 5 real job listings in one direction, note the repeated skills, and complete one beginner task related to it.</p><p class="notice">Your answers suggest areas to explore, not a guaranteed match. Your education and experience should be checked against real job requirements.</p></div>`;
+}
+function makeDiet(){
+ const goal=$('goal').value,style=$('foodstyle').value,avoid=$('avoid').value.toLowerCase();
+ let protein=style==='veg'?['dal / chana / rajma','tofu or soy chunks','curd or paneer if tolerated']:style==='egg'?['dal / chana / rajma','eggs if tolerated','curd / paneer or tofu']:['dal / beans','chicken or fish','curd / paneer or tofu'];
+ let breakfast=goal==='gain'?'Poha/upma with peanuts or seeds (if tolerated), plus a protein food and fruit.': 'Poha, oats, idli or whole-grain toast with a protein food and fruit.';
+ let lunch='Roti or rice + dal/beans + seasonal vegetables + curd (if tolerated).';
+ let dinner='Roti or rice + vegetables + a protein food; keep portions comfortable.';
+ let snack=goal==='gain'?'Banana with roasted chana, nuts/seeds (if tolerated), or a soy-based snack.':goal==='lose'?'Fruit with roasted chana or a small unsweetened yogurt (if tolerated).':'Fruit plus roasted chana / nuts (if tolerated).';
+ if(style==='nonveg'){lunch+=' Optional: chicken/fish instead of or alongside the bean portion.';dinner+=' Optional: egg, chicken or fish.'}
+ if(avoid.includes('milk')){breakfast+=' Use water or a tolerated fortified alternative instead of milk.';lunch=lunch.replace('curd (if tolerated)','a non-dairy alternative');dinner+=' Choose dairy-free protein if needed.'}
+ if(avoid.includes('egg')){protein=protein.filter(x=>!x.includes('eggs'));breakfast=breakfast.replace('protein food','non-egg protein food')}
+ let extra=goal==='gain'?'For gradual gain, add one extra snack or a modest extra serving; increase slowly and track weekly.':goal==='lose'?'For gradual loss, use comfortable portions, vegetables and protein at meals; avoid crash dieting.':'Aim for regular meals, varied foods and enough fluids.';
+ savedDiet=`Today's flexible meal plan\nBreakfast: ${breakfast}\nLunch: ${lunch}\nSnack: ${snack}\nDinner: ${dinner}\nProtein ideas: ${protein.join(', ')}\nGuidance: ${extra}\nAvoid/allergies noted: ${avoid||'none entered'}`;
+ $('dietResult').innerHTML=`<div class="result"><h3>Today's flexible menu</h3><ul><li><b>Breakfast:</b> ${breakfast}</li><li><b>Lunch:</b> ${lunch}</li><li><b>Snack:</b> ${snack}</li><li><b>Dinner:</b> ${dinner}</li></ul><p><b>Protein ideas:</b> ${protein.join(', ')}.</p><p>${extra}</p><p class="notice">Check ingredient labels and cross-contact for allergies. This is not a calorie or medical diet prescription.</p></div>`;
+}
+function makeExercise(){
+ const level=$('level').value,e=$('equipment').value,m=+$('minutes').value,lim=$('limitations').value.trim();
+ let warm=Math.max(2,Math.round(m*.15)),cool=2,main=m-warm-cool;
+ let moves=level==='beginner'?['Easy brisk walk or march in place','Chair sit-to-stand (comfortable range)','Wall push-ups','Standing calf raises','Gentle hip hinges']:level==='some'?['Brisk walk / low-impact cardio','Bodyweight squats to comfortable depth','Incline push-ups','Glute bridges','Bird-dog or dead-bug']:['Moderate cardio intervals','Squat variation','Push-up variation','Hip hinge / glute bridge','Core stability'];
+ if(e==='home')moves.push('Resistance-band row (if familiar)');
+ if(e==='gym')moves.push('Light machine row or leg press (learn safe form)');
+ let sets=level==='beginner'?'1–2 easy rounds, rest as needed':'2–3 controlled rounds, rest as needed';
+ if(lim && !/^(none|no|n\/a)$/i.test(lim)) moves=['Easy walking only if comfortable','Gentle pain-free mobility','Skip movements that aggravate the limitation'];
+ savedExercise=`Today's movement routine\nWarm-up: ${warm} min easy marching/walking and joint mobility\nMain (${main} min): ${moves.join('; ')}\nDose: ${sets}\nCool-down: ${cool} min easy breathing and gentle stretching\nLimitation entered: ${lim||'none'}`;
+ $('exerciseResult').innerHTML=`<div class="result"><h3>Today's routine · ${m} minutes</h3><p><b>Warm-up:</b> ${warm} minutes easy walking/marching and gentle mobility.</p><p><b>Main:</b> ${main} minutes. Try: ${moves.join(', ')}.</p><p><b>Amount:</b> ${sets}. Keep effort comfortable; you should be able to speak in short sentences.</p><p><b>Cool-down:</b> ${cool} minutes easy movement and relaxed breathing.</p>${lim&&!/^(none|no|n\/a)$/i.test(lim)?'<p class="notice">You entered a movement limitation. Avoid painful activities and get advice from a qualified clinician or physiotherapist before progressing.</p>':''}</div>`;
+}
+function savePlan(){
+ let text=[savedCareer,savedDiet,savedExercise].filter(Boolean).join('\\n\\n--------------------\\n\\n');
+ if(!text){alert('Generate at least one plan first.');return}
+ const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='career-diet-exercise-plan.txt';a.click();URL.revokeObjectURL(url);
+}
+function resetAll(){if(confirm('Clear your plans and answers?')){location.reload()}}
+</script>
+</body></html>
